@@ -1,0 +1,67 @@
+﻿using System;
+using Assignment3.Question1;
+
+class Program
+{
+    static void Main()
+    {
+        while (true)
+        {
+            Console.Clear();
+            Console.WriteLine("========== DCIT 318 Assignment Console App ==========\n");
+            Console.WriteLine("1. Finance Management System");
+            Console.WriteLine("2. Healthcare System");
+            Console.WriteLine("3. Warehouse Inventory Management");
+            Console.WriteLine("4. School Grading System");
+            Console.WriteLine("5. Inventory File Storage");
+            Console.WriteLine("6. Exit");
+            Console.Write("\nSelect an option (1-6): ");
+
+            string input = Console.ReadLine();
+            Console.WriteLine();
+
+            try
+            {
+                switch (input)
+                {
+                    case "1":
+                        var financeApp = new FinanceApp();
+                        financeApp.Run();
+
+                        break;
+
+                    case "2":
+                        Console.WriteLine("Healthcare System will be called here.");
+                        break;
+
+                    case "3":
+                        Console.WriteLine("Warehouse Inventory System will be called here.");
+                        break;
+
+                    case "4":
+                        Console.WriteLine("Grading System will be called here.");
+                        break;
+
+                    case "5":
+                        Console.WriteLine("Inventory File System will be called here.");
+                        break;
+
+                    case "6":
+                        Console.WriteLine("Exiting...");
+                        return;
+
+                    default:
+                        Console.WriteLine("Invalid option. Please choose from 1 to 6.");
+                        break;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Unhandled Error: " + ex.Message);
+            }
+
+            Console.WriteLine("\nPress Enter to return to main menu...");
+            Console.ReadLine();
+        }
+    }
+}
