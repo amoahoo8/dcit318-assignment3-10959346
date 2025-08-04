@@ -3,6 +3,7 @@ using Assignment3.Question1;
 using Assignment3.Question2;
 using Assignment3.Question3;
 using Assignment3.Question4;
+using Assignment3.Question5;
 
 
 class Program
@@ -64,19 +65,19 @@ class Program
                             var gradingApp = new StudentResultProcessor();
                             var students = gradingApp.ReadStudentsFromFile("input.txt");
                             gradingApp.WriteReportToFile(students, "output.txt");
-                            Console.WriteLine("✅ Report generated successfully in output.txt");
+                            Console.WriteLine("Report generated successfully in output.txt");
                         }
                         catch (FileNotFoundException)
                         {
-                            Console.WriteLine("❌ Input file not found. Please ensure 'input.txt' exists.");
+                            Console.WriteLine("Input file not found. Please ensure 'input.txt' exists.");
                         }
                         catch (InvalidScoreFormatException ex)
                         {
-                            Console.WriteLine("❌ " + ex.Message);
+                            Console.WriteLine("" + ex.Message);
                         }
                         catch (StudentMissingFieldException ex)
                         {
-                            Console.WriteLine("❌ " + ex.Message);
+                            Console.WriteLine("" + ex.Message);
                         }
                         catch (Exception ex)
                         {
@@ -85,7 +86,8 @@ class Program
                         break;
 
                     case "5":
-                        Console.WriteLine("Inventory File System will be called here.");
+                        var fileInventoryApp = new InventoryFileApp();
+                        fileInventoryApp.Run();
                         break;
 
                     case "6":
