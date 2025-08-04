@@ -2,6 +2,8 @@
 using Assignment3.Question1;
 using Assignment3.Question2;
 using Assignment3.Question3;
+using Assignment3.Question4;
+
 
 class Program
 {
@@ -55,8 +57,31 @@ class Program
                         inventoryApp.Run();
                         break;
 
+                    
                     case "4":
-                        Console.WriteLine("Grading System will be called here.");
+                        try
+                        {
+                            var gradingApp = new StudentResultProcessor();
+                            var students = gradingApp.ReadStudentsFromFile("input.txt");
+                            gradingApp.WriteReportToFile(students, "output.txt");
+                            Console.WriteLine("✅ Report generated successfully in output.txt");
+                        }
+                        catch (FileNotFoundException)
+                        {
+                            Console.WriteLine("❌ Input file not found. Please ensure 'input.txt' exists.");
+                        }
+                        catch (InvalidScoreFormatException ex)
+                        {
+                            Console.WriteLine("❌ " + ex.Message);
+                        }
+                        catch (StudentMissingFieldException ex)
+                        {
+                            Console.WriteLine("❌ " + ex.Message);
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine("Unexpected error: " + ex.Message);
+                        }
                         break;
 
                     case "5":
