@@ -1,6 +1,7 @@
 ﻿using System;
 using Assignment3.Question1;
 using Assignment3.Question2;
+using Assignment3.Question3;
 
 class Program
 {
@@ -50,7 +51,8 @@ class Program
                         break;
 
                     case "3":
-                        Console.WriteLine("Warehouse Inventory System will be called here.");
+                        var inventoryApp = new InventoryApp();
+                        inventoryApp.Run();
                         break;
 
                     case "4":
