@@ -1,5 +1,6 @@
 ﻿using System;
 using Assignment3.Question1;
+using Assignment3.Question2;
 
 class Program
 {
@@ -31,7 +32,21 @@ class Program
                         break;
 
                     case "2":
-                        Console.WriteLine("Healthcare System will be called here.");
+                        var healthApp = new HealthSystemApp();
+                        healthApp.SeedData();
+                        healthApp.BuildPrescriptionMap();
+                        healthApp.PrintAllPatients();
+
+                        Console.Write("\nEnter a Patient ID to see prescriptions: ");
+                        if (int.TryParse(Console.ReadLine(), out int pid))
+                        {
+                            healthApp.PrintPrescriptionsForPatient(pid);
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid Patient ID.");
+                        }
+
                         break;
 
                     case "3":
